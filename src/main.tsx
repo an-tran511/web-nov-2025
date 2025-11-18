@@ -8,6 +8,8 @@ import * as TanStackQueryProvider from "./libs/tanstack/tanstack-query";
 import { routeTree } from "./routeTree.gen";
 
 import "./styles.css";
+import { MantineProvider } from "@mantine/core";
+import theme from "@/libs/mantine/theme";
 import reportWebVitals from "./reportWebVitals";
 
 // Create a new router instance
@@ -38,7 +40,9 @@ if (rootElement && !rootElement.innerHTML) {
 	root.render(
 		<StrictMode>
 			<TanStackQueryProvider.Provider {...TanStackQueryProviderContext}>
-				<RouterProvider router={router} />
+				<MantineProvider theme={theme}>
+					<RouterProvider router={router} />
+				</MantineProvider>
 			</TanStackQueryProvider.Provider>
 		</StrictMode>,
 	);
