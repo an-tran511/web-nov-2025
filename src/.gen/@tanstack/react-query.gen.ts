@@ -43,13 +43,6 @@ export const listOrganizationsQueryKey = (options?: Options<ListOrganizationsDat
 
 /**
  * List organizations with pagination
- *
- * Returns a paginated list of organizations with metadata including:
- * - Total count of organizations
- * - Current page number
- * - Page size
- * - Total pages
- * - Has next/previous page flags
  */
 export const listOrganizationsOptions = (options?: Options<ListOrganizationsData>) => queryOptions<ListOrganizationsResponse, DefaultError, ListOrganizationsResponse, ReturnType<typeof listOrganizationsQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {
@@ -97,13 +90,6 @@ export const listOrganizationsInfiniteQueryKey = (options?: Options<ListOrganiza
 
 /**
  * List organizations with pagination
- *
- * Returns a paginated list of organizations with metadata including:
- * - Total count of organizations
- * - Current page number
- * - Page size
- * - Total pages
- * - Has next/previous page flags
  */
 export const listOrganizationsInfiniteOptions = (options?: Options<ListOrganizationsData>) => infiniteQueryOptions<ListOrganizationsResponse, DefaultError, InfiniteData<ListOrganizationsResponse>, QueryKey<Options<ListOrganizationsData>>, bigint | Pick<QueryKey<Options<ListOrganizationsData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
 // @ts-ignore

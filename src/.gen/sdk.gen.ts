@@ -24,13 +24,6 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
 
 /**
  * List organizations with pagination
- *
- * Returns a paginated list of organizations with metadata including:
- * - Total count of organizations
- * - Current page number
- * - Page size
- * - Total pages
- * - Has next/previous page flags
  */
 export const listOrganizations = <ThrowOnError extends boolean = false>(options?: Options<ListOrganizationsData, ThrowOnError>) => (options?.client ?? client).get<ListOrganizationsResponses, ListOrganizationsErrors, ThrowOnError>({
     requestValidator: async (data) => await v.parseAsync(vListOrganizationsData, data),

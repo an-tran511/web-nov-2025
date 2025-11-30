@@ -5,55 +5,47 @@ export type ClientOptions = {
 };
 
 /**
+ * Email address with validation
+ */
+export type Email = string;
+
+/**
  * Meta information (can include pagination, timestamps, etc.)
  */
 export type Meta = {
     pagination?: null | PaginationMeta;
     timestamp?: string | null;
-    [key: string]: unknown | null | PaginationMeta | string | null | undefined;
 };
 
 /**
- * Pagination metadata for responses
+ * Organization name with validation
  */
+export type OrganizationName = string;
+
 export type PaginationMeta = {
-    /**
-     * Whether there is a next page
-     */
     hasNext: boolean;
-    /**
-     * Whether there is a previous page
-     */
     hasPrev: boolean;
-    /**
-     * Current page number (1-based)
-     */
     page: bigint;
-    /**
-     * Number of items per page
-     */
     pageSize: bigint;
-    /**
-     * Total number of items in database
-     */
     total: bigint;
-    /**
-     * Total number of pages
-     */
     totalPages: bigint;
 };
+
+/**
+ * Phone number with validation
+ */
+export type Phone = string;
+
+/**
+ * URL with validation
+ */
+export type Url = string;
 
 export type ListOrganizationsData = {
     body?: never;
     path?: never;
     query?: {
-        /**
-         * Current page number (1-based)
-         */
         page?: bigint;
-        /**
-         * Number of items per page
-         */
         pageSize?: bigint;
     };
     url: '/api/organizations/list';
@@ -61,7 +53,7 @@ export type ListOrganizationsData = {
 
 export type ListOrganizationsErrors = {
     /**
-     * Bad request - invalid pagination parameters
+     * Invalid pagination parameters
      */
     400: unknown;
     /**
@@ -76,42 +68,22 @@ export type ListOrganizationsResponses = {
      */
     200: {
         data: Array<{
-            /**
-             * Creation timestamp (RFC 3339 / ISO 8601)
-             */
-            createdAt: string;
-            /**
-             * Primary email address
-             */
-            email?: string | null;
-            /**
-             * Organization unique identifier
-             */
+            address?: string | null;
+            city?: string | null;
+            countryCode?: string | null;
+            createdAt: Date;
+            currency?: string | null;
+            email?: null | Email;
             id: string;
-            /**
-             * Industry type
-             */
             industry?: string | null;
-            /**
-             * Whether organization is active
-             */
             isActive: boolean;
-            /**
-             * Organization name
-             */
-            name: string;
-            /**
-             * Phone number
-             */
-            phone?: string | null;
-            /**
-             * Last update timestamp (RFC 3339 / ISO 8601)
-             */
-            updatedAt: string;
-            /**
-             * Website URL
-             */
-            website?: string | null;
+            name: OrganizationName;
+            phone?: null | Phone;
+            postalCode?: string | null;
+            state?: string | null;
+            timezone?: string | null;
+            updatedAt: Date;
+            website?: null | Url;
         }>;
         meta?: null | Meta;
     };

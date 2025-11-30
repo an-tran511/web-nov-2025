@@ -3,8 +3,15 @@
 import * as v from 'valibot';
 
 /**
- * Pagination metadata for responses
+ * Email address with validation
  */
+export const vEmail = v.string();
+
+/**
+ * Organization name with validation
+ */
+export const vOrganizationName = v.string();
+
 export const vPaginationMeta = v.object({
     hasNext: v.boolean(),
     hasPrev: v.boolean(),
@@ -33,10 +40,20 @@ export const vPaginationMeta = v.object({
 /**
  * Meta information (can include pagination, timestamps, etc.)
  */
-export const vMeta = v.objectWithRest({
+export const vMeta = v.object({
     pagination: v.optional(v.union([v.null(), vPaginationMeta])),
     timestamp: v.optional(v.union([v.string(), v.null()]))
-}, v.unknown());
+});
+
+/**
+ * Phone number with validation
+ */
+export const vPhone = v.string();
+
+/**
+ * URL with validation
+ */
+export const vUrl = v.string();
 
 export const vListOrganizationsData = v.object({
     body: v.optional(v.never()),
@@ -60,15 +77,22 @@ export const vListOrganizationsData = v.object({
  */
 export const vListOrganizationsResponse = v.object({
     data: v.array(v.object({
-        createdAt: v.string(),
-        email: v.optional(v.union([v.string(), v.null()])),
-        id: v.string(),
+        address: v.optional(v.union([v.string(), v.null()])),
+        city: v.optional(v.union([v.string(), v.null()])),
+        countryCode: v.optional(v.union([v.string(), v.null()])),
+        createdAt: v.pipe(v.string(), v.isoTimestamp()),
+        currency: v.optional(v.union([v.string(), v.null()])),
+        email: v.optional(v.union([v.null(), vEmail])),
+        id: v.pipe(v.string(), v.uuid()),
         industry: v.optional(v.union([v.string(), v.null()])),
         isActive: v.boolean(),
-        name: v.string(),
-        phone: v.optional(v.union([v.string(), v.null()])),
-        updatedAt: v.string(),
-        website: v.optional(v.union([v.string(), v.null()]))
+        name: vOrganizationName,
+        phone: v.optional(v.union([v.null(), vPhone])),
+        postalCode: v.optional(v.union([v.string(), v.null()])),
+        state: v.optional(v.union([v.string(), v.null()])),
+        timezone: v.optional(v.union([v.string(), v.null()])),
+        updatedAt: v.pipe(v.string(), v.isoTimestamp()),
+        website: v.optional(v.union([v.null(), vUrl]))
     })),
     meta: v.optional(v.union([v.null(), vMeta]))
 });

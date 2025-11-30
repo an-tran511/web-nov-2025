@@ -1,8 +1,22 @@
 import { Button, Card, Text } from "@mantine/core";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, retainSearchParams } from "@tanstack/react-router";
+import { unwrap } from "valibot";
+import { listOrganizationsOptions } from "@/.gen/@tanstack/react-query.gen";
+import { vListOrganizationsData } from "@/.gen/valibot.gen";
+import { ListOrganizations } from "@/features/organizations/components/ListOrganizations";
 
 export const Route = createFileRoute("/_layout/crm/organizations/")({
 	component: RouteComponent,
+	validateSearch: unwrap(vListOrganizationsData.entries.query),
+	search: {
+		middlewares: [retainSearchParams(["page", "pageSize"])],
+	},
+	loaderDeps: ({ search }) => search,
+	loader: ({ context: { queryClient }, deps }) => {
+		return queryClient.ensureQueryData(
+			listOrganizationsOptions({ query: deps }),
+		);
+	},
 });
 
 function RouteComponent() {
@@ -18,6 +32,7 @@ function RouteComponent() {
 				</Text>
 				<Button size="compact-sm">Tạo</Button>
 			</div>
+			<ListOrganizations />
 		</Card>
 	);
 }

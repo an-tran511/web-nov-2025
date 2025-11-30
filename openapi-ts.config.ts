@@ -12,6 +12,7 @@ export default defineConfig({
     '@hey-api/client-fetch',
     {
       dates: true,
+      bigint: true, 
       name: '@hey-api/transformers',
     },
     {

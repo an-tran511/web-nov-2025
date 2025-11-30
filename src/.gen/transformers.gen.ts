@@ -18,6 +18,11 @@ const paginationMetaSchemaResponseTransformer = (data: any) => {
 };
 
 export const listOrganizationsResponseTransformer = async (data: any): Promise<ListOrganizationsResponse> => {
+    data.data = data.data.map((item: any) => {
+        item.createdAt = new Date(item.createdAt);
+        item.updatedAt = new Date(item.updatedAt);
+        return item;
+    });
     if (data.meta) {
         data.meta = metaSchemaResponseTransformer(data.meta);
     }
