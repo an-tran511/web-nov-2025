@@ -17,10 +17,12 @@ export const ListOrganizations = () => {
 		}),
 	});
 
+	const meta = organizations?.meta?.pagination as PaginationMeta;
+
 	const pagination = generatePagination({
 		navigate,
 		isPending,
-		meta: organizations?.meta as PaginationMeta,
+		meta,
 	});
 	return (
 		<DataTable

@@ -9,7 +9,7 @@ export const Route = createFileRoute("/_layout/crm/organizations/")({
 	component: RouteComponent,
 	validateSearch: unwrap(vListOrganizationsData.entries.query),
 	search: {
-		middlewares: [retainSearchParams(["page", "pageSize"])],
+		middlewares: [retainSearchParams(["page", "page-size"])],
 	},
 	loaderDeps: ({ search }) => search,
 	loader: ({ context: { queryClient }, deps }) => {

@@ -25,10 +25,10 @@ export type OrganizationName = string;
 export type PaginationMeta = {
     hasNext: boolean;
     hasPrev: boolean;
-    page: bigint;
-    pageSize: bigint;
-    total: bigint;
-    totalPages: bigint;
+    page: number;
+    pageSize: number;
+    total: number;
+    totalPages: number;
 };
 
 /**
@@ -45,8 +45,8 @@ export type ListOrganizationsData = {
     body?: never;
     path?: never;
     query?: {
-        page?: bigint;
-        pageSize?: bigint;
+        page?: number;
+        'page-size'?: number;
     };
     url: '/api/organizations/list';
 };

@@ -2,29 +2,11 @@
 
 import type { ListOrganizationsResponse } from './types.gen';
 
-const metaSchemaResponseTransformer = (data: any) => {
-    if (data.pagination) {
-        data.pagination = paginationMetaSchemaResponseTransformer(data.pagination);
-    }
-    return data;
-};
-
-const paginationMetaSchemaResponseTransformer = (data: any) => {
-    data.page = BigInt(data.page.toString());
-    data.pageSize = BigInt(data.pageSize.toString());
-    data.total = BigInt(data.total.toString());
-    data.totalPages = BigInt(data.totalPages.toString());
-    return data;
-};
-
 export const listOrganizationsResponseTransformer = async (data: any): Promise<ListOrganizationsResponse> => {
     data.data = data.data.map((item: any) => {
         item.createdAt = new Date(item.createdAt);
         item.updatedAt = new Date(item.updatedAt);
         return item;
     });
-    if (data.meta) {
-        data.meta = metaSchemaResponseTransformer(data.meta);
-    }
     return data;
 };

@@ -91,7 +91,7 @@ export const listOrganizationsInfiniteQueryKey = (options?: Options<ListOrganiza
 /**
  * List organizations with pagination
  */
-export const listOrganizationsInfiniteOptions = (options?: Options<ListOrganizationsData>) => infiniteQueryOptions<ListOrganizationsResponse, DefaultError, InfiniteData<ListOrganizationsResponse>, QueryKey<Options<ListOrganizationsData>>, bigint | Pick<QueryKey<Options<ListOrganizationsData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+export const listOrganizationsInfiniteOptions = (options?: Options<ListOrganizationsData>) => infiniteQueryOptions<ListOrganizationsResponse, DefaultError, InfiniteData<ListOrganizationsResponse>, QueryKey<Options<ListOrganizationsData>>, number | Pick<QueryKey<Options<ListOrganizationsData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
 // @ts-ignore
 {
     queryFn: async ({ pageParam, queryKey, signal }) => {

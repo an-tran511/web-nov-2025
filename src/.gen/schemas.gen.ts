@@ -57,25 +57,25 @@ export const PaginationMetaSchema = {
         },
         page: {
             type: 'integer',
-            format: 'int64',
+            format: 'int32',
             example: 1,
             minimum: 0
         },
         pageSize: {
             type: 'integer',
-            format: 'int64',
+            format: 'int32',
             example: 20,
             minimum: 0
         },
         total: {
             type: 'integer',
-            format: 'int64',
+            format: 'int32',
             example: 100,
             minimum: 0
         },
         totalPages: {
             type: 'integer',
-            format: 'int64',
+            format: 'int32',
             example: 5,
             minimum: 0
         }
