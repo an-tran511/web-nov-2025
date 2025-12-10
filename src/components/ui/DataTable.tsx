@@ -80,7 +80,6 @@ export function DataTable<TData, TValue>({
 				<Table
 					stickyHeader
 					classNames={tableClasses}
-					withColumnBorders
 					className={cx({
 						"h-full": total === 0,
 					})}

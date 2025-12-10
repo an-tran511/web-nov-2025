@@ -11,7 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as LayoutRouteImport } from './routes/_layout'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as LayoutCrmOrganizationsIndexRouteImport } from './routes/_layout.crm/organizations/index'
+import { Route as LayoutCrmPartiesIndexRouteImport } from './routes/_layout.crm/parties/index'
+import { Route as LayoutCrmPartiesCreateRouteImport } from './routes/_layout.crm/parties/create'
 
 const LayoutRoute = LayoutRouteImport.update({
   id: '/_layout',
@@ -22,33 +23,45 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LayoutCrmOrganizationsIndexRoute =
-  LayoutCrmOrganizationsIndexRouteImport.update({
-    id: '/crm/organizations/',
-    path: '/crm/organizations/',
-    getParentRoute: () => LayoutRoute,
-  } as any)
+const LayoutCrmPartiesIndexRoute = LayoutCrmPartiesIndexRouteImport.update({
+  id: '/crm/parties/',
+  path: '/crm/parties/',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutCrmPartiesCreateRoute = LayoutCrmPartiesCreateRouteImport.update({
+  id: '/crm/parties/create',
+  path: '/crm/parties/create',
+  getParentRoute: () => LayoutRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/crm/organizations': typeof LayoutCrmOrganizationsIndexRoute
+  '/crm/parties/create': typeof LayoutCrmPartiesCreateRoute
+  '/crm/parties': typeof LayoutCrmPartiesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/crm/organizations': typeof LayoutCrmOrganizationsIndexRoute
+  '/crm/parties/create': typeof LayoutCrmPartiesCreateRoute
+  '/crm/parties': typeof LayoutCrmPartiesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_layout': typeof LayoutRouteWithChildren
-  '/_layout/crm/organizations/': typeof LayoutCrmOrganizationsIndexRoute
+  '/_layout/crm/parties/create': typeof LayoutCrmPartiesCreateRoute
+  '/_layout/crm/parties/': typeof LayoutCrmPartiesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/crm/organizations'
+  fullPaths: '/' | '/crm/parties/create' | '/crm/parties'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/crm/organizations'
-  id: '__root__' | '/' | '/_layout' | '/_layout/crm/organizations/'
+  to: '/' | '/crm/parties/create' | '/crm/parties'
+  id:
+    | '__root__'
+    | '/'
+    | '/_layout'
+    | '/_layout/crm/parties/create'
+    | '/_layout/crm/parties/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -72,22 +85,31 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_layout/crm/organizations/': {
-      id: '/_layout/crm/organizations/'
-      path: '/crm/organizations'
-      fullPath: '/crm/organizations'
-      preLoaderRoute: typeof LayoutCrmOrganizationsIndexRouteImport
+    '/_layout/crm/parties/': {
+      id: '/_layout/crm/parties/'
+      path: '/crm/parties'
+      fullPath: '/crm/parties'
+      preLoaderRoute: typeof LayoutCrmPartiesIndexRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/crm/parties/create': {
+      id: '/_layout/crm/parties/create'
+      path: '/crm/parties/create'
+      fullPath: '/crm/parties/create'
+      preLoaderRoute: typeof LayoutCrmPartiesCreateRouteImport
       parentRoute: typeof LayoutRoute
     }
   }
 }
 
 interface LayoutRouteChildren {
-  LayoutCrmOrganizationsIndexRoute: typeof LayoutCrmOrganizationsIndexRoute
+  LayoutCrmPartiesCreateRoute: typeof LayoutCrmPartiesCreateRoute
+  LayoutCrmPartiesIndexRoute: typeof LayoutCrmPartiesIndexRoute
 }
 
 const LayoutRouteChildren: LayoutRouteChildren = {
-  LayoutCrmOrganizationsIndexRoute: LayoutCrmOrganizationsIndexRoute,
+  LayoutCrmPartiesCreateRoute: LayoutCrmPartiesCreateRoute,
+  LayoutCrmPartiesIndexRoute: LayoutCrmPartiesIndexRoute,
 }
 
 const LayoutRouteWithChildren =

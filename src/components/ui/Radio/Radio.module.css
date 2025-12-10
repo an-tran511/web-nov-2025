@@ -1,0 +1,23 @@
+.root {
+  --radio-size-xs: 12px;
+  --radio-size-sm: 16px;
+  --radio-size-md: 20px;
+  --radio-size-lg: 24px;
+  --radio-size-xl: 28px;
+
+  --radio-icon-size-xs: 4px;
+  --radio-icon-size-sm: 6px;
+  --radio-icon-size-md: 8px;
+  --radio-icon-size-lg: 10px;
+  --radio-icon-size-xl: 12px;
+}
+
+.body {
+  flex-direction: row;
+  align-items: center;
+  min-height: 28px; /* Align with form field label height */
+}
+
+.label {
+  padding-inline-start: 0.5rem;
+}

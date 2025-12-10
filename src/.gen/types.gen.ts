@@ -5,9 +5,45 @@ export type ClientOptions = {
 };
 
 /**
- * Email address with validation
+ * Request to create a new party
  */
-export type Email = string;
+export type CreatePartyRequest = {
+    /**
+     * Display/trading name (required, 2-255 characters)
+     */
+    displayName: string;
+    /**
+     * Legal/registered name (optional)
+     */
+    legalName: string;
+    /**
+     * Party type: 'company' or 'person' (required)
+     */
+    partyType: PartyTypeDto;
+    /**
+     * Business registration number (optional)
+     */
+    registrationNumber: string;
+    /**
+     * Tax identification number (optional, MST for Vietnam)
+     */
+    tin: string;
+};
+
+/**
+ * Display name with validation (required field)
+ */
+export type DisplayName = string;
+
+export type FieldError = {
+    field: string;
+    message: string;
+};
+
+/**
+ * Legal name with validation (optional field)
+ */
+export type LegalName = string;
 
 /**
  * Meta information (can include pagination, timestamps, etc.)
@@ -16,11 +52,6 @@ export type Meta = {
     pagination?: null | PaginationMeta;
     timestamp?: string | null;
 };
-
-/**
- * Organization name with validation
- */
-export type OrganizationName = string;
 
 export type PaginationMeta = {
     hasNext: boolean;
@@ -32,26 +63,297 @@ export type PaginationMeta = {
 };
 
 /**
- * Phone number with validation
+ * Party type enum - company or person
  */
-export type Phone = string;
+export const PartyType = { COMPANY: 'company', PERSON: 'person' } as const;
 
 /**
- * URL with validation
+ * Party type enum - company or person
  */
-export type Url = string;
+export type PartyType = typeof PartyType[keyof typeof PartyType];
 
-export type ListOrganizationsData = {
+/**
+ * Party type enum for API
+ */
+export const PartyTypeDto = { COMPANY: 'company', PERSON: 'person' } as const;
+
+/**
+ * Party type enum for API
+ */
+export type PartyTypeDto = typeof PartyTypeDto[keyof typeof PartyTypeDto];
+
+/**
+ * Business Registration Number
+ */
+export type RegistrationNumber = string;
+
+/**
+ * Tax Identification Number (TIN)
+ */
+export type Tin = string;
+
+export type CreatePartyData = {
+    /**
+     * Party data to create
+     */
+    body: CreatePartyRequest;
+    path?: never;
+    query?: never;
+    url: '/api/parties/create';
+};
+
+export type CreatePartyErrors = {
+    /**
+     * Error response following RFC 7807 (Problem Details)
+     */
+    400: {
+        /**
+         * Human-readable explanation
+         */
+        detail: string;
+        /**
+         * Validation errors for fields
+         */
+        errors?: Array<FieldError> | null;
+        /**
+         * URI reference that identifies the specific occurrence
+         */
+        instance?: string | null;
+        /**
+         * HTTP status code
+         */
+        status: number;
+        /**
+         * Short, human-readable summary
+         */
+        title: string;
+        /**
+         * URI reference that identifies the problem type
+         */
+        type: string;
+    };
+    /**
+     * Error response following RFC 7807 (Problem Details)
+     */
+    422: {
+        /**
+         * Human-readable explanation
+         */
+        detail: string;
+        /**
+         * Validation errors for fields
+         */
+        errors?: Array<FieldError> | null;
+        /**
+         * URI reference that identifies the specific occurrence
+         */
+        instance?: string | null;
+        /**
+         * HTTP status code
+         */
+        status: number;
+        /**
+         * Short, human-readable summary
+         */
+        title: string;
+        /**
+         * URI reference that identifies the problem type
+         */
+        type: string;
+    };
+    /**
+     * Error response following RFC 7807 (Problem Details)
+     */
+    500: {
+        /**
+         * Human-readable explanation
+         */
+        detail: string;
+        /**
+         * Validation errors for fields
+         */
+        errors?: Array<FieldError> | null;
+        /**
+         * URI reference that identifies the specific occurrence
+         */
+        instance?: string | null;
+        /**
+         * HTTP status code
+         */
+        status: number;
+        /**
+         * Short, human-readable summary
+         */
+        title: string;
+        /**
+         * URI reference that identifies the problem type
+         */
+        type: string;
+    };
+};
+
+export type CreatePartyError = CreatePartyErrors[keyof CreatePartyErrors];
+
+export type CreatePartyResponses = {
+    /**
+     * Success response structure
+     */
+    201: {
+        /**
+         * Response after successfully creating a party
+         */
+        data: {
+            /**
+             * The ID of the newly created party
+             */
+            id: string;
+        };
+        meta?: null | Meta;
+    };
+};
+
+export type CreatePartyResponse = CreatePartyResponses[keyof CreatePartyResponses];
+
+export type GetPartyData = {
+    body?: never;
+    path: {
+        /**
+         * Party unique identifier
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/parties/get/{id}';
+};
+
+export type GetPartyErrors = {
+    /**
+     * Error response following RFC 7807 (Problem Details)
+     */
+    400: {
+        /**
+         * Human-readable explanation
+         */
+        detail: string;
+        /**
+         * Validation errors for fields
+         */
+        errors?: Array<FieldError> | null;
+        /**
+         * URI reference that identifies the specific occurrence
+         */
+        instance?: string | null;
+        /**
+         * HTTP status code
+         */
+        status: number;
+        /**
+         * Short, human-readable summary
+         */
+        title: string;
+        /**
+         * URI reference that identifies the problem type
+         */
+        type: string;
+    };
+    /**
+     * Error response following RFC 7807 (Problem Details)
+     */
+    404: {
+        /**
+         * Human-readable explanation
+         */
+        detail: string;
+        /**
+         * Validation errors for fields
+         */
+        errors?: Array<FieldError> | null;
+        /**
+         * URI reference that identifies the specific occurrence
+         */
+        instance?: string | null;
+        /**
+         * HTTP status code
+         */
+        status: number;
+        /**
+         * Short, human-readable summary
+         */
+        title: string;
+        /**
+         * URI reference that identifies the problem type
+         */
+        type: string;
+    };
+    /**
+     * Error response following RFC 7807 (Problem Details)
+     */
+    500: {
+        /**
+         * Human-readable explanation
+         */
+        detail: string;
+        /**
+         * Validation errors for fields
+         */
+        errors?: Array<FieldError> | null;
+        /**
+         * URI reference that identifies the specific occurrence
+         */
+        instance?: string | null;
+        /**
+         * HTTP status code
+         */
+        status: number;
+        /**
+         * Short, human-readable summary
+         */
+        title: string;
+        /**
+         * URI reference that identifies the problem type
+         */
+        type: string;
+    };
+};
+
+export type GetPartyError = GetPartyErrors[keyof GetPartyErrors];
+
+export type GetPartyResponses = {
+    /**
+     * Success response structure
+     */
+    200: {
+        /**
+         * Party aggregate root - unified entity for companies and persons
+         */
+        data: {
+            createdAt: Date;
+            displayName: DisplayName;
+            id: string;
+            isActive: boolean;
+            legalName?: null | LegalName;
+            partyType: PartyType;
+            registrationNumber?: null | RegistrationNumber;
+            tin?: null | Tin;
+            updatedAt: Date;
+        };
+        meta?: null | Meta;
+    };
+};
+
+export type GetPartyResponse = GetPartyResponses[keyof GetPartyResponses];
+
+export type ListPartiesData = {
     body?: never;
     path?: never;
     query?: {
         page?: number;
         'page-size'?: number;
     };
-    url: '/api/organizations/list';
+    url: '/api/parties/list';
 };
 
-export type ListOrganizationsErrors = {
+export type ListPartiesErrors = {
     /**
      * Invalid pagination parameters
      */
@@ -62,31 +364,24 @@ export type ListOrganizationsErrors = {
     500: unknown;
 };
 
-export type ListOrganizationsResponses = {
+export type ListPartiesResponses = {
     /**
      * Success response structure
      */
     200: {
         data: Array<{
-            address?: string | null;
-            city?: string | null;
-            countryCode?: string | null;
             createdAt: Date;
-            currency?: string | null;
-            email?: null | Email;
+            displayName: DisplayName;
             id: string;
-            industry?: string | null;
             isActive: boolean;
-            name: OrganizationName;
-            phone?: null | Phone;
-            postalCode?: string | null;
-            state?: string | null;
-            timezone?: string | null;
+            legalName?: null | LegalName;
+            partyType: PartyType;
+            registrationNumber?: null | RegistrationNumber;
+            tin?: null | Tin;
             updatedAt: Date;
-            website?: null | Url;
         }>;
         meta?: null | Meta;
     };
 };
 
-export type ListOrganizationsResponse = ListOrganizationsResponses[keyof ListOrganizationsResponses];
+export type ListPartiesResponse = ListPartiesResponses[keyof ListPartiesResponses];

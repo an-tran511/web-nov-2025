@@ -4,9 +4,9 @@ import * as v from 'valibot';
 
 import type { Client, Options as Options2, TDataShape } from './client';
 import { client } from './client.gen';
-import { listOrganizationsResponseTransformer } from './transformers.gen';
-import type { ListOrganizationsData, ListOrganizationsErrors, ListOrganizationsResponses } from './types.gen';
-import { vListOrganizationsData } from './valibot.gen';
+import { getPartyResponseTransformer, listPartiesResponseTransformer } from './transformers.gen';
+import type { CreatePartyData, CreatePartyErrors, CreatePartyResponses, GetPartyData, GetPartyErrors, GetPartyResponses, ListPartiesData, ListPartiesErrors, ListPartiesResponses } from './types.gen';
+import { vCreatePartyData, vGetPartyData, vListPartiesData } from './valibot.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean> = Options2<TData, ThrowOnError> & {
     /**
@@ -23,11 +23,34 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
 };
 
 /**
- * List organizations with pagination
+ * Create a new party
  */
-export const listOrganizations = <ThrowOnError extends boolean = false>(options?: Options<ListOrganizationsData, ThrowOnError>) => (options?.client ?? client).get<ListOrganizationsResponses, ListOrganizationsErrors, ThrowOnError>({
-    requestValidator: async (data) => await v.parseAsync(vListOrganizationsData, data),
-    responseTransformer: listOrganizationsResponseTransformer,
-    url: '/api/organizations/list',
+export const createParty = <ThrowOnError extends boolean = false>(options: Options<CreatePartyData, ThrowOnError>) => (options.client ?? client).post<CreatePartyResponses, CreatePartyErrors, ThrowOnError>({
+    requestValidator: async (data) => await v.parseAsync(vCreatePartyData, data),
+    url: '/api/parties/create',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Get a single party by ID
+ */
+export const getParty = <ThrowOnError extends boolean = false>(options: Options<GetPartyData, ThrowOnError>) => (options.client ?? client).get<GetPartyResponses, GetPartyErrors, ThrowOnError>({
+    requestValidator: async (data) => await v.parseAsync(vGetPartyData, data),
+    responseTransformer: getPartyResponseTransformer,
+    url: '/api/parties/get/{id}',
+    ...options
+});
+
+/**
+ * List parties with pagination
+ */
+export const listParties = <ThrowOnError extends boolean = false>(options?: Options<ListPartiesData, ThrowOnError>) => (options?.client ?? client).get<ListPartiesResponses, ListPartiesErrors, ThrowOnError>({
+    requestValidator: async (data) => await v.parseAsync(vListPartiesData, data),
+    responseTransformer: listPartiesResponseTransformer,
+    url: '/api/parties/list',
     ...options
 });

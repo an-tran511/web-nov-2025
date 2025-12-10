@@ -3,14 +3,19 @@
 import * as v from 'valibot';
 
 /**
- * Email address with validation
+ * Display name with validation (required field)
  */
-export const vEmail = v.string();
+export const vDisplayName = v.string();
+
+export const vFieldError = v.object({
+    field: v.string(),
+    message: v.string()
+});
 
 /**
- * Organization name with validation
+ * Legal name with validation (optional field)
  */
-export const vOrganizationName = v.string();
+export const vLegalName = v.string();
 
 export const vPaginationMeta = v.object({
     hasNext: v.boolean(),
@@ -30,16 +35,79 @@ export const vMeta = v.object({
 });
 
 /**
- * Phone number with validation
+ * Party type enum - company or person
  */
-export const vPhone = v.string();
+export const vPartyType = v.picklist(['company', 'person']);
 
 /**
- * URL with validation
+ * Party type enum for API
  */
-export const vUrl = v.string();
+export const vPartyTypeDto = v.picklist(['company', 'person']);
 
-export const vListOrganizationsData = v.object({
+/**
+ * Request to create a new party
+ */
+export const vCreatePartyRequest = v.object({
+    displayName: v.pipe(v.string(), v.minLength(2), v.maxLength(255)),
+    legalName: v.pipe(v.string(), v.minLength(0), v.maxLength(255)),
+    partyType: vPartyTypeDto,
+    registrationNumber: v.pipe(v.string(), v.minLength(0), v.maxLength(100)),
+    tin: v.pipe(v.string(), v.minLength(0), v.maxLength(50))
+});
+
+/**
+ * Business Registration Number
+ */
+export const vRegistrationNumber = v.string();
+
+/**
+ * Tax Identification Number (TIN)
+ */
+export const vTin = v.string();
+
+export const vCreatePartyData = v.object({
+    body: vCreatePartyRequest,
+    path: v.optional(v.never()),
+    query: v.optional(v.never())
+});
+
+/**
+ * Success response structure
+ */
+export const vCreatePartyResponse = v.object({
+    data: v.object({
+        id: v.pipe(v.string(), v.uuid())
+    }),
+    meta: v.optional(v.union([v.null(), vMeta]))
+});
+
+export const vGetPartyData = v.object({
+    body: v.optional(v.never()),
+    path: v.object({
+        id: v.pipe(v.string(), v.uuid())
+    }),
+    query: v.optional(v.never())
+});
+
+/**
+ * Success response structure
+ */
+export const vGetPartyResponse = v.object({
+    data: v.object({
+        createdAt: v.pipe(v.string(), v.isoTimestamp()),
+        displayName: vDisplayName,
+        id: v.pipe(v.string(), v.uuid()),
+        isActive: v.boolean(),
+        legalName: v.optional(v.union([v.null(), vLegalName])),
+        partyType: vPartyType,
+        registrationNumber: v.optional(v.union([v.null(), vRegistrationNumber])),
+        tin: v.optional(v.union([v.null(), vTin])),
+        updatedAt: v.pipe(v.string(), v.isoTimestamp())
+    }),
+    meta: v.optional(v.union([v.null(), vMeta]))
+});
+
+export const vListPartiesData = v.object({
     body: v.optional(v.never()),
     path: v.optional(v.never()),
     query: v.optional(v.object({
@@ -51,24 +119,17 @@ export const vListOrganizationsData = v.object({
 /**
  * Success response structure
  */
-export const vListOrganizationsResponse = v.object({
+export const vListPartiesResponse = v.object({
     data: v.array(v.object({
-        address: v.optional(v.union([v.string(), v.null()])),
-        city: v.optional(v.union([v.string(), v.null()])),
-        countryCode: v.optional(v.union([v.string(), v.null()])),
         createdAt: v.pipe(v.string(), v.isoTimestamp()),
-        currency: v.optional(v.union([v.string(), v.null()])),
-        email: v.optional(v.union([v.null(), vEmail])),
+        displayName: vDisplayName,
         id: v.pipe(v.string(), v.uuid()),
-        industry: v.optional(v.union([v.string(), v.null()])),
         isActive: v.boolean(),
-        name: vOrganizationName,
-        phone: v.optional(v.union([v.null(), vPhone])),
-        postalCode: v.optional(v.union([v.string(), v.null()])),
-        state: v.optional(v.union([v.string(), v.null()])),
-        timezone: v.optional(v.union([v.string(), v.null()])),
-        updatedAt: v.pipe(v.string(), v.isoTimestamp()),
-        website: v.optional(v.union([v.null(), vUrl]))
+        legalName: v.optional(v.union([v.null(), vLegalName])),
+        partyType: vPartyType,
+        registrationNumber: v.optional(v.union([v.null(), vRegistrationNumber])),
+        tin: v.optional(v.union([v.null(), vTin])),
+        updatedAt: v.pipe(v.string(), v.isoTimestamp())
     })),
     meta: v.optional(v.union([v.null(), vMeta]))
 });

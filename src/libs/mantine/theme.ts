@@ -1,5 +1,14 @@
-import { Button, createTheme, rem } from "@mantine/core";
+import {
+	Button,
+	createTheme,
+	Radio,
+	RadioGroup,
+	rem,
+	TextInput,
+} from "@mantine/core";
 import buttonClasses from "@/components/ui/Button/Button.module.css";
+import inputClasses from "@/components/ui/Input/Input.module.css";
+import radioClasses from "@/components/ui/Radio/Radio.module.css";
 
 const theme = createTheme({
 	colors: {
@@ -38,6 +47,18 @@ const theme = createTheme({
 				}
 
 				return { root: {} };
+			},
+		}),
+		TextInput: TextInput.extend({
+			classNames: inputClasses,
+		}),
+		Radio: Radio.extend({
+			classNames: radioClasses,
+		}),
+		RadioGroup: RadioGroup.extend({
+			classNames: {
+				root: radioClasses.root,
+				label: "text-[13px]",
 			},
 		}),
 	},
